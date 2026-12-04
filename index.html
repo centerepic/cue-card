@@ -2,28 +2,102 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Cue card</title>
 <style>
-body{margin:0;font:20px/1.4 system-ui,-apple-system,sans-serif;background:#fff;color:#111}
-@media(prefers-color-scheme:dark){body{background:#0d0f0e;color:#eee}h2{border-color:#eee!important}}
-header{background:#00a86b;color:#fff;padding:20px 18px;font-weight:800;font-size:28px}
-main{padding:4px 18px 30px}
-h2{font-size:20px;margin:26px 0 8px;padding-bottom:4px;border-bottom:3px solid #111}
-h2.g{color:#00a86b;border-color:#00a86b!important}
-h2.r{color:#c0264b;border-color:#c0264b!important}
-ol{margin:0;padding-left:28px}li{margin:6px 0}li::marker{color:#00a86b;font-weight:800}
-.hot{color:#c0264b;font-weight:800}
-p{margin:6px 0}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700}dd{margin:0}
+:root{--bg:#fff;--ink:#111;--mute:#5a625e;--g:#00a86b;--gk:#007a4e;--r:#c0264b;--card:#f2f8f5;--rule:#d5e3dc}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0f0e;--ink:#eee;--mute:#9db0a7;--g:#2fd394;--gk:#2fd394;--r:#ff8fa8;--card:#16201b;--rule:#2a3a32}}
+*{box-sizing:border-box}
+body{margin:0;font:19px/1.4 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:2;background:var(--g);color:#fff;padding:10px 14px}
+header b{font-size:22px;display:block;margin-bottom:6px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav a{flex:none;color:#fff;border:2px solid #fff;border-radius:20px;padding:6px 12px;font-size:15px;font-weight:700;text-decoration:none}
+main{padding:0 14px 40px;max-width:680px;margin:0 auto}
+section{scroll-margin-top:96px}
+h2{font-size:19px;margin:24px 0 8px;padding-bottom:4px;border-bottom:3px solid var(--ink)}
+h2.g{color:var(--g);border-color:var(--g)}
+h2.r{color:var(--r);border-color:var(--r)}
+.time{font-weight:400;font-size:15px;color:var(--mute);float:right}
+details{background:var(--card);border-radius:8px;margin:6px 0}
+summary{list-style:none;cursor:pointer;padding:11px 40px 11px 12px;position:relative;font-weight:600;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:14px;top:9px;font-size:22px;color:var(--mute)}
+details[open] summary::after{content:"–"}
+summary .n{display:inline-block;width:1.5em;color:var(--g);font-weight:800}
+.hot{color:var(--r)}
+.more{padding:0 12px 12px 12px;font-size:17px}
+.more p{margin:0 0 8px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;margin-right:4px;background:var(--rule)}
+.tag.s{background:var(--g);color:#06150e}
+.box{background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 14px;font-weight:700}
+.box small{display:block;font-weight:400;opacity:.8;margin-top:6px;font-size:16px}
+.mute{color:var(--mute);font-size:16px}
+ul{margin:4px 0 8px;padding-left:20px}
 </style></head><body>
-<header>Slides 4 + 9</header>
+<header><b>Slides 4 + 9</b>
+<nav><a href="#s4">Slide 4</a><a href="#s9">Slide 9</a><a href="#async">Async</a><a href="#comp">Components</a><a href="#qa">Q&amp;A</a><a href="#other">Others</a></nav>
+</header>
 <main>
-<h2 class="g">SLIDE 4</h2>
-<ol><li>10 parts, 1 writer each</li><li>A1 checks all, A10 logs</li><li>Speed: chart ≠ uploads</li><li>Outside = adapters</li><li>Async: A4 A5 A6 A9 A10</li><li>Boundary test + story owners</li></ol>
-<h2 class="g">SLIDE 9</h2>
-<ol><li>Monolith, 10 modules, $100K</li><li>Risk: old DB under 1 sec?</li><li class="hot">A1 down → FAIL CLOSED</li><li class="hot">NEXT: load test old DB</li></ol>
-<h2>ASYNC</h2>
-<p>Nobody waits on it.<br>Nothing has to stay in sync.</p>
-<h2>QUICK ANSWERS</h2>
-<dl><dt>Lost event?</dt><dd>Saved first, retry</dd><dt>Audit lost?</dt><dd>Delayed, not lost</dd><dt>All async?</dt><dd>No double-booking</dd><dt>Sync audit?</dt><dd>Too slow</dd><dt>A1 two jobs?</dt><dd>One decision</dd><dt>Monolith?</dt><dd>Budget, 1 clinic</dd><dt>Rejected?</dt><dd>Microservices</dd></dl>
+
+<section id="s4"><h2 class="g">SLIDE 4 <span class="time">≈ 3 min</span></h2>
+<details><summary><span class="n">1</span>10 parts, 1 writer each</summary><div class="more"><p>"Ten components. Each owns one kind of data, and only that component writes it. FF1 checks that in the build."</p></div></details>
+<details><summary><span class="n">2</span>A1 checks all, A10 logs</summary><div class="more"><p>"Every component asks A1 before touching patient data, and A10 records who accessed what. That puts security in one place instead of ten."</p></div></details>
+<details><summary><span class="n">3</span>Speed: chart ≠ uploads</summary><div class="more"><p>"For performance, we split the chart (A3) from uploaded documents (A4), so a big upload never slows a doctor reading the chart. That's G1, and FF2 tests it."</p></div></details>
+<details><summary><span class="n">4</span>Outside = adapters</summary><div class="more"><p>"For interoperability, every outside system sits behind an adapter in the component that uses it: insurer in A2, specialists in A5, pharmacy in A6, video in A7, wearables in A8. Changing a provider touches one component."</p></div></details>
+<details><summary><span class="n">5</span>Async: A4 A5 A6 A9 A10</summary><div class="more"><p>"Only these are async, where nobody is waiting on the answer. Booking and chart reads stay synchronous."</p></div></details>
+<details><summary><span class="n">6</span>Boundary test + story owners</summary><div class="more"><p>"We validated it twice: the boundary test on every component (one job, owns its data, local change, thin contract), and each user story has exactly one owner."</p><p class="mute">Short on time? Cut this one to a sentence. Never drop 3 or 4.</p></div></details>
+</section>
+
+<section id="s9"><h2 class="g">SLIDE 9 <span class="time">≈ 2 min</span></h2>
+<details><summary><span class="n">1</span>Monolith, 10 modules, $100K</summary><div class="more"><p>"Build it as a layered monolith of ten modules, with events only for uploads, sends to outside parties, analytics and audit. That fits $100K and six months."</p></div></details>
+<details><summary><span class="n">2</span>Risk: old DB under 1 sec?</summary><div class="more"><p>"Risk one: we haven't proven the legacy on-premises database keeps chart reads under one second while documents upload."</p></div></details>
+<details><summary class="hot"><span class="n">3</span>A1 down → FAIL CLOSED</summary><div class="more"><p>"Risk two: A1 is a single point of failure. We fail closed on purpose: if A1 is down, nobody reads patient data. Security wins that trade-off. We'd run more than one instance of the app so A1 is never alone."</p></div></details>
+<details><summary class="hot"><span class="n">4</span>NEXT: load test old DB</summary><div class="more"><p>"Next step: run FF2's load test against the real legacy database with uploads running, before we commit to the build."</p><p class="mute">Not on the slide, but required. Say it.</p></div></details>
+</section>
+
+<section id="async"><h2>ASYNC</h2>
+<div class="box">Async only where nobody waits on the answer and nothing has to stay in sync.<small>"Anything that must succeed or fail together stays inside one component and one transaction."</small></div>
+<details><summary>Why it doesn't break</summary><div class="more"><ul>
+<li><b>Save first, then announce.</b> An event can be late but never reports something that didn't happen.</li>
+<li><b>Each side writes only its own data.</b> An event never half-updates someone else's record.</li>
+<li><b>Retry + unique ID.</b> A lost event is resent, and a duplicate is ignored.</li>
+<li><b>"Pending" is a visible state.</b> Staff can see an unsent referral or prescription.</li></ul></div></details>
+<details><summary>Sync vs. async list</summary><div class="more"><p><span class="tag">Sync</span> A1, A2, A3, A7: the user is waiting, or the data must be consistent</p><p><span class="tag s">Async</span> A4, A5, A6, A9, A10: nobody is waiting on the answer</p><p class="mute">A8: readings arrive on their own schedule.</p></div></details>
+<details><summary>Top 3 → which components</summary><div class="more"><p><b>Performance:</b> A3/A4 split, A9 and A10 async, in-process calls</p><p><b>Security:</b> A1 decides every access, A10 records it, one writer per kind of data</p><p><b>Interoperability:</b> adapters in A2, A5, A6, A7, A8</p><p><b>Trade-off:</b> performance vs. security. Audit is async to keep it cheap; fail closed when they truly collide.</p></div></details>
+</section>
+
+<section id="comp"><h2>COMPONENTS</h2>
+<details><summary>A1 Identity, Consent &amp; Access <span class="tag">sync</span></summary><div class="more"><p><b>Job:</b> decides whether this person may do this action on this patient's data.</p><p><b>Owns:</b> accounts, roles, consents (parent or caregiver), registration data.</p><p><b>Serves:</b> security.</p><p><b>Q:</b> Two jobs? → One decision; identity and consent are inputs to it. Down? → Fail closed.</p></div></details>
+<details><summary>A2 Appointment Scheduling <span class="tag">sync</span></summary><div class="more"><p><b>Job:</b> slots, bookings, waitlist.</p><p><b>Owns:</b> appointments, slots, waitlist, insurance coverage result, virtual-only blocks.</p><p><b>Serves:</b> performance and correctness (one transaction), interoperability (insurer adapter).</p><p><b>Q:</b> Waitlist inside? → Both write the same slot (G3). Insurance merged? → Little data, one caller (G4).</p></div></details>
+<details><summary>A3 Patient Clinical Record <span class="tag">sync</span></summary><div class="more"><p><b>Job:</b> the patient's chart.</p><p><b>Owns:</b> clinical notes and history, plus <i>references</i> to documents.</p><p><b>Serves:</b> performance (reads under 1 sec, FF2) and security.</p><p><b>Q:</b> Why not store files here? → Uploads would slow reads, and it would have two jobs (ADR-003).</p></div></details>
+<details><summary>A4 Patient Documents <span class="tag s">async</span></summary><div class="more"><p><b>Job:</b> stores files uploaded by patients and parents.</p><p><b>Owns:</b> the uploaded files.</p><p><b>Serves:</b> performance (uploads kept off the chart) and security (untrusted files kept out of the record).</p><p><b>Q:</b> Event lost? → Retried. The file is safe in A4, and the chart shows it as pending.</p></div></details>
+<details><summary>A5 Referral Management <span class="tag s">async</span></summary><div class="more"><p><b>Job:</b> creates and tracks referrals.</p><p><b>Owns:</b> referrals and their status.</p><p><b>Serves:</b> interoperability (specialists, other clinics).</p><p><b>Q:</b> Specialist down? → Saved first, status "awaiting", retry, staff alerted.</p></div></details>
+<details><summary>A6 Prescription Management <span class="tag s">async</span></summary><div class="more"><p><b>Job:</b> writes prescriptions and sends them to pharmacies.</p><p><b>Owns:</b> prescriptions.</p><p><b>Serves:</b> interoperability.</p><p><b>Q:</b> Double fill on retry? → The unique ID makes the duplicate ignored. Why separate from A5? → Different lifecycle and rules (G2).</p></div></details>
+<details><summary>A7 Virtual Consultation <span class="tag">sync</span></summary><div class="more"><p><b>Job:</b> runs the video visit.</p><p><b>Owns:</b> session state (started, in progress, ended).</p><p><b>Serves:</b> performance and interoperability. The doctor stops switching between systems.</p><p><b>Q:</b> Who owns virtual blocks? → A2. That's calendar data.</p></div></details>
+<details><summary>A8 Health Device Intake <span class="tag">stream</span></summary><div class="more"><p><b>Job:</b> takes in wearable readings.</p><p><b>Owns:</b> device readings.</p><p><b>Serves:</b> interoperability.</p><p><b>Q:</b> Worth it on budget? → Own data and timing, but it's nice-to-have, so phase 2.</p></div></details>
+<details><summary>A9 Clinic Analytics <span class="tag s">async</span></summary><div class="more"><p><b>Job:</b> metrics for the clinic administrator (no-shows, usage).</p><p><b>Owns:</b> a read-only copy built from events.</p><p><b>Serves:</b> performance (never slows the live system).</p><p><b>Q:</b> Lag? → A few minutes behind. No clinical decisions are made from it.</p></div></details>
+<details><summary>A10 Audit &amp; Compliance Log <span class="tag s">async</span></summary><div class="more"><p><b>Job:</b> records who accessed what.</p><p><b>Owns:</b> audit entries.</p><p><b>Serves:</b> security.</p><p><b>Q:</b> Unlogged access? → A1 decides synchronously; the record can be written in the same transaction, so it's delayed, not lost. Why not sync? → Adds a write to every request, which costs performance.</p></div></details>
+<details><summary>Who writes what?</summary><div class="more"><p>The writer is the component with that name. Exceptions: <b>files</b> belong to A4 (A3 only keeps a reference), <b>insurance coverage</b> belongs to A2, <b>registration</b> belongs to A1.</p><p class="mute">Fallback: "Only one component writes it, and that's ___. The others read it or hear about it through an event."</p></div></details>
+</section>
+
+<section id="qa"><h2>QUICK ANSWERS</h2>
+<details><summary>Lost event? → Saved first, retry</summary><div class="more"><p>The sender saved its own data first. We retry, and the item's ID makes a duplicate harmless.</p></div></details>
+<details><summary>Audit lost? → Delayed, not lost</summary><div class="more"><p>Access is decided synchronously by A1. The audit entry can be written in the same transaction, so it's delayed, not lost. Honestly, it's our weakest point.</p></div></details>
+<details><summary>All async? → No double-booking</summary><div class="more"><p>Booking and chart reads need an immediate, correct answer. Two people can't get one slot.</p></div></details>
+<details><summary>Sync audit? → Too slow</summary><div class="more"><p>It adds a write to every request, which costs performance, our #1 characteristic. That's the central trade-off.</p></div></details>
+<details><summary>A1 fat contract? → One call</summary><div class="more"><p>Thin means few calls, not few callers. It's basically one call: allow or deny.</p></div></details>
+<details><summary>Notifications? → Adapter</summary><div class="more"><p>The SMS/email provider is an outside system, so it's an adapter. A2 publishes the reminder events.</p></div></details>
+<details><summary>Fix A1 single point of failure? → 2+ instances</summary><div class="more"><p>Run more than one instance of the app, and alert on A1 errors. Still fail closed.</p></div></details>
+<details><summary>Why monolith? → Budget, 1 clinic</summary><div class="more"><p>$100K, six months, one clinic. No network hops, one transaction per booking, one deploy.</p></div></details>
+<details><summary>Change your mind when? → Growth or FF2 fails</summary><div class="more"><p>If it grows to several sites, or FF2 keeps failing, pull modules out one at a time (the strangler pattern), A4 first.</p></div></details>
+<details><summary>10 modules on $100K? → Phases</summary><div class="more"><p>Build A1–A4 and A10 first. A8 and A9 come later; they're nice-to-have.</p></div></details>
+</section>
+
+<section id="other"><h2>OTHERS' SLIDES</h2>
+<details><summary>Rejected alternative → Microservices</summary><div class="more"><p>Too costly for $100K and six months, needs distributed transactions for a booking or record, and network hops hurt performance.</p></div></details>
+<details><summary>Request-flow failure</summary><div class="more"><p>Bad input → the form comes back with errors and nothing is saved. Access denied → the user is blocked and A10 logs it.</p></div></details>
+<details><summary>Insurer is sync but outside = events?</summary><div class="more"><p>Coverage is a question the patient waits on. A referral or prescription is a one-way send.</p></div></details>
+<details><summary>Fitness functions</summary><div class="more"><p><b>FF1:</b> 0 shared writers and 0 screens calling a repository, checked in the build.</p><p><b>FF2:</b> chart read p95 under 1 sec during uploads, 99.99% uptime, checked by a load test and a production monitor.</p><p><b>FF3:</b> 0 components doing their own verification or audit, checked in the build.</p></div></details>
 <h2 class="r">BLANKING?</h2>
-<p>"We didn't test that."<br>"Next step would be…"</p>
+<p>"We didn't test that. Next step would be…"</p>
+<p class="mute">Claim → ID → trade-off. Then go to your next numbered line.</p>
+</section>
 </main></body></html>
