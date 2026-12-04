@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Cue card</title>
+<style>
+body{margin:0;font:20px/1.4 system-ui,-apple-system,sans-serif;background:#fff;color:#111}
+@media(prefers-color-scheme:dark){body{background:#0d0f0e;color:#eee}h2{border-color:#eee!important}}
+header{background:#00a86b;color:#fff;padding:20px 18px;font-weight:800;font-size:28px}
+main{padding:4px 18px 30px}
+h2{font-size:20px;margin:26px 0 8px;padding-bottom:4px;border-bottom:3px solid #111}
+h2.g{color:#00a86b;border-color:#00a86b!important}
+h2.r{color:#c0264b;border-color:#c0264b!important}
+ol{margin:0;padding-left:28px}li{margin:6px 0}li::marker{color:#00a86b;font-weight:800}
+.hot{color:#c0264b;font-weight:800}
+p{margin:6px 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}dt{font-weight:700}dd{margin:0}
+</style></head><body>
+<header>Slides 4 + 9</header>
+<main>
+<h2 class="g">SLIDE 4</h2>
+<ol><li>10 parts, 1 writer each</li><li>A1 checks all, A10 logs</li><li>Speed: chart ≠ uploads</li><li>Outside = adapters</li><li>Async: A4 A5 A6 A9 A10</li><li>Boundary test + story owners</li></ol>
+<h2 class="g">SLIDE 9</h2>
+<ol><li>Monolith, 10 modules, $100K</li><li>Risk: old DB under 1 sec?</li><li class="hot">A1 down → FAIL CLOSED</li><li class="hot">NEXT: load test old DB</li></ol>
+<h2>ASYNC</h2>
+<p>Nobody waits on it.<br>Nothing has to stay in sync.</p>
+<h2>QUICK ANSWERS</h2>
+<dl><dt>Lost event?</dt><dd>Saved first, retry</dd><dt>Audit lost?</dt><dd>Delayed, not lost</dd><dt>All async?</dt><dd>No double-booking</dd><dt>Sync audit?</dt><dd>Too slow</dd><dt>A1 two jobs?</dt><dd>One decision</dd><dt>Monolith?</dt><dd>Budget, 1 clinic</dd><dt>Rejected?</dt><dd>Microservices</dd></dl>
+<h2 class="r">BLANKING?</h2>
+<p>"We didn't test that."<br>"Next step would be…"</p>
+</main></body></html>
