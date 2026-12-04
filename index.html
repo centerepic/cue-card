@@ -146,6 +146,11 @@ ul{margin:4px 0 8px;padding-left:20px}
 </section>
 
 <section id="qa"><h2>QUICK ANSWERS</h2>
+<details open><summary class="hot">"What actually STOPS someone opening records?" (asked last group)</summary><div class="more">
+<p class="say">"The record component won't hand over data until A1 says yes. Every request passes through A1 first, so there's no way around it. If A1 says no, or A1 is down, the answer is no."</p>
+<p><b>Nurse vs. doctor:</b> "A1 knows who you are (nurse, doctor, patient, caregiver) and what you're allowed to see. One place decides."</p>
+<p><b>Why ours is safer:</b> "Consent and access are in the same component, A1, so the 'is this allowed?' decision isn't split across two components."</p>
+<p><b>How we know it holds:</b> "FF3 fails the build if any component skips A1."</p></div></details>
 <details><summary>Lost event? → Saved first, retry</summary><div class="more"><p>The sender saved its own data first. We retry, and the item's ID makes a duplicate harmless.</p></div></details>
 <details><summary>Audit lost? → Delayed, not lost</summary><div class="more"><p>Access is decided synchronously by A1. The audit entry can be written in the same transaction, so it's delayed, not lost. Honestly, it's our weakest point.</p></div></details>
 <details><summary>All async? → No double-booking</summary><div class="more"><p>Booking and chart reads need an immediate, correct answer. Two people can't get one slot.</p></div></details>
